@@ -1,0 +1,96 @@
+:root {
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --primary: #3498db;
+    --success: #2ecc71;
+    --error: #e74c3c;
+    --text: #2c3e50;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#game-card {
+    background: var(--card);
+    width: 90%;
+    max-width: 550px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.progress-container {
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    background: var(--success);
+    width: 20%;
+    transition: width 0.4s ease;
+}
+
+.lab-area {
+    min-height: 200px;
+    background: #fdfdfd;
+    border: 2px dashed #cbd5e0;
+    border-radius: 12px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.element-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.element-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.chem-obj {
+    font-size: 3.5rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.chem-obj:hover {
+    transform: scale(1.15);
+}
+
+#feedback {
+    min-height: 24px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.hidden { display: none; }
+
+#score-display {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 15px;
+}
