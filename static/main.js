@@ -3,7 +3,6 @@ let currentRound = 0; // Index for rounds
 let isRoundSolved = false; // Track rounds solved in current level
 let score = 0; // Track total score across levels
 let canearnpoints = true; // Flag to prevent multiple points for same round
-
 const levels = {
     1: {
         title: "Level 1: Matter Observation",
@@ -40,26 +39,20 @@ const levels = {
 function loadGameStep() {
     const levelData = levels[currentLevel];
     const roundData = levelData.rounds[currentRound];
-
     document.getElementById('level-title').innerText = levelData.title;
     document.getElementById('level-desc').innerHTML = roundData.desc;
     document.getElementById('lab').innerHTML = roundData.content;
     document.getElementById('feedback').innerText = "";
     document.getElementById('next-btn').classList.add('hidden');
-
     // RESET the solved state for the new round
     isRoundSolved = false; 
-
     // addding the score and verify the score update
     canearnpoints = true;
     document.getElementById('score-display').innerText = "Score:" + score;
-    
     // Update progress bar
     const levelKeys = Object.keys(levels).map(Number);
     const progress = ((levelKeys.indexOf(currentLevel)) / levelKeys.length) * 100;
     document.getElementById('progress-fill').style.width = progress + "%";
-    
-    
     // Show/Hide Back button
     const prevBtn = document.getElementById('prev-btn');
     (currentLevel === 1 && currentRound === 0) ? prevBtn.classList.add('hidden') : prevBtn.classList.remove('hidden');
@@ -68,16 +61,12 @@ function validate(isCorrect, msg) {
     const feedback = document.getElementById('feedback');
     feedback.innerText = msg;
     feedback.style.color = isCorrect ? "#2ecc71" : "#e74c3c";
-   
     if(isCorrect){
             isRoundSolved = true;
             feedback.style.color = "#2ecc71";
-
             //sound effect for correct answer
             document.getElementById('success-sound').play();
-
             document.getElementById('next-btn').classList.remove('hidden');
-
             // Only increase score if they haven't made a mistake yet
         if (canearnpoints) {
             score+=10;
@@ -88,9 +77,7 @@ function validate(isCorrect, msg) {
     else{
         isRoundSolved = false; // Block progress
         document.getElementById('next-btn').classList.add('hidden');
-
         feedback.style.color = "#e74c3c";
-
          //sound effect for wrong answer
         document.getElementById('wrong-sound').play();
         // They clicked the wrong thing! 
@@ -104,12 +91,12 @@ function nextStep() {
         alert("You need to find the correct answer first!");
         return;
     }
-
     const levelData = levels[currentLevel];
     if (currentRound < levelData.rounds.length - 1) {
         currentRound++; // Next round in same level
         console.log("moving to next round:", currentRound);
-    } else {
+    }
+    else {
         // Move to next available level index
         const levelKeys = Object.keys(levels).map(Number);
         const currentIndex = levelKeys.indexOf(currentLevel);
@@ -141,5 +128,4 @@ function prevStep() {
     isRoundSolved = true; 
     canearnpoints = false; // Prevent them from getting points for a round they already did
 }
-
 window.onload = loadGameStep;
