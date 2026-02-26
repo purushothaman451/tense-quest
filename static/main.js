@@ -37,7 +37,6 @@ const levels = {
         ]
     }
 };
-
 function loadGameStep() {
     const levelData = levels[currentLevel];
     const roundData = levelData.rounds[currentRound];
@@ -45,7 +44,6 @@ function loadGameStep() {
     document.getElementById('level-title').innerText = levelData.title;
     document.getElementById('level-desc').innerHTML = roundData.desc;
     document.getElementById('lab').innerHTML = roundData.content;
-    
     document.getElementById('feedback').innerText = "";
     document.getElementById('next-btn').classList.add('hidden');
 
@@ -66,7 +64,6 @@ function loadGameStep() {
     const prevBtn = document.getElementById('prev-btn');
     (currentLevel === 1 && currentRound === 0) ? prevBtn.classList.add('hidden') : prevBtn.classList.remove('hidden');
 }
-
 function validate(isCorrect, msg) {
     const feedback = document.getElementById('feedback');
     feedback.innerText = msg;
@@ -101,7 +98,6 @@ function validate(isCorrect, msg) {
         canearnpoints = false;
     }
 }
-
 function nextStep() {
     // SECURITY CHECK: If the round isn't solved, don't let them move forward
     if (!isRoundSolved) {
@@ -127,7 +123,6 @@ function nextStep() {
     }
     loadGameStep();
 }
-
 function prevStep() {
     if (currentRound > 0) {
         currentRound--;
