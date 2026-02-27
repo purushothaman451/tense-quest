@@ -1,31 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chemistry Quest</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
 </head>
+
 <body>
 
-<div id="game-card">
-    <div id="score-display">Score: 0</div>
-    <div class="progress-container">
-        
-        <div id="progress-fill"></div>
-    </div>
-    <h2 id="level-title">Level 1: Matter Observation</h2>
-    <p id="level-desc">Find the object that is a <b>Solid</b>.</p>
-    <div class="lab-area" id="lab">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+
+    <div id="game-card">
+        <div id="score-display">Score: 0</div>
+        <div class="progress-container">
+
+            <div id="progress-fill"></div>
         </div>
-    <audio id="successSound" src="correct-audio.wav"></audio>
-    <audio id="wrongSound" src="wrong-audio.wav"></audio>
-    <div id="feedback"></div>
-    <div class="controls">
-        <button id="prev-btn" class="element-btn hidden" onclick="prevStep()">Back</button>
-        <button id="next-btn" class="element-btn hidden" onclick="nextStep()">Go to Next Level</button>
+        <h2 id="level-title">Level 1: Matter Observation</h2>
+        <h3 id="level-desc">Find the object that is a <b>Solid</b>.</h3>
+        <div class="lab-area" id="lab">
+        </div>
+        <audio id="success-sound" src="{{ url_for('static', filename='audio/correct-audio.wav') }}"></audio>
+        <audio id="wrong-sound" src="{{ url_for('static', filename='audio/wrong-audio.wav') }}"></audio>
+        <div id="feedback"></div>
+        <div class="controls">
+            <button id="prev-btn" class="element-btn hidden" onclick="prevStep()">Back</button>
+            <button id="next-btn" class="element-btn hidden" onclick="nextStep()">Go to Next Level</button>
+        </div>
     </div>
-</div>
-<script src="/static/script.js" defer></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
 </body>
+
 </html>

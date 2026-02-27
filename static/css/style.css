@@ -1,0 +1,221 @@
+:root {
+    --bg: #c0cfde;
+    --card: #ffffff;
+    --primary: #3498db;
+    --success: #2ecc71;
+    --error: #e74c3c;
+    --text: #2c3e50;
+    --box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+}
+
+/* --- BUBBLE ANIMATION --- */
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    z-index: 0;
+    /* Keeps bubbles behind the game card */
+    pointer-events: none;
+    /* Allows kids to click "through" bubbles */
+    animation: rise 8s infinite ease-in, wobble 3s infinite ease-in-out;
+}
+
+/* The upward movement */
+@keyframes rise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-120vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* The side-to-side drift */
+@keyframes wobble {
+
+    0%,
+    100% {
+        margin-left: 0px;
+    }
+
+    50% {
+        margin-left: 30px;
+    }
+}
+
+/* Different sizes and speeds for 7 bubbles */
+.bubble:nth-child(1) {
+    width: 40px;
+    height: 40px;
+    left: 10%;
+    animation-duration: 7s;
+}
+
+.bubble:nth-child(2) {
+    width: 20px;
+    height: 20px;
+    left: 25%;
+    animation-duration: 5s;
+    animation-delay: 1s;
+}
+
+.bubble:nth-child(3) {
+    width: 60px;
+    height: 60px;
+    left: 40%;
+    animation-duration: 10s;
+    animation-delay: 2s;
+}
+
+.bubble:nth-child(4) {
+    width: 90px;
+    height: 90px;
+    left: 55%;
+    animation-duration: 14s;
+}
+
+.bubble:nth-child(5) {
+    width: 30px;
+    height: 30px;
+    left: 70%;
+    animation-duration: 6s;
+    animation-delay: 3s;
+}
+
+.bubble:nth-child(6) {
+    width: 50px;
+    height: 50px;
+    left: 85%;
+    animation-duration: 9s;
+}
+
+.bubble:nth-child(7) {
+    width: 25px;
+    height: 25px;
+    left: 95%;
+    animation-duration: 5s;
+    animation-delay: 1.5s;
+}
+
+/* #bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%; 
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -1; /* Keeps video behind your game UI */
+/*object-fit: cover;  Ensures the video covers the screen without stretching */
+/* background-size: cover; */
+/* } */
+ #game-card {
+    background: #ffffff;
+    width: 90%;
+    /* Wider on mobile to use space */
+    max-width: 500px;
+    /* Flexible height so it never overflows the screen */
+    max-height: 95dvh;
+    padding: 20px;
+    border-radius: 30px;
+    border: 10px solid #ffffff;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    z-index: 10;
+    /* position: relative;
+     animation: cardEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); */
+     display: flex; 
+     flex-direction: column; 
+}
+
+
+.progress-container {
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    background: var(--success);
+    width: 20%;
+    transition: width 0.4s ease;
+}
+
+.lab-area {
+    min-height: 200px;
+    background: #fdfdfd;
+    border: 2px dashed #cbd5e0;
+    border-radius: 12px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.element-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.element-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.chem-obj {
+    font-size: 3.5rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.chem-obj:hover {
+    transform: scale(1.15);
+}
+
+#feedback {
+    min-height: 24px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+#score-display {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 15px;
+}
