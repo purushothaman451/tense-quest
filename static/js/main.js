@@ -53,13 +53,13 @@ function loadGameStep() {
     // addding the score and verify the score update
     canearnpoints = true;
     document.getElementById('score-display').innerText = "Score:" + score;
-    
+
     // Update progress bar
     const levelKeys = Object.keys(levels).map(Number);
     const progress = ((levelKeys.indexOf(currentLevel)) / levelKeys.length) * 100;
     document.getElementById('progress-fill').style.width = progress + "%";
-    
-    
+
+
     // Show/Hide Back button
     const prevBtn = document.getElementById('prev-btn');
     (currentLevel === 1 && currentRound === 0) ? prevBtn.classList.add('hidden') : prevBtn.classList.remove('hidden');
@@ -67,8 +67,12 @@ function loadGameStep() {
 function validate(isCorrect, msg) {
     const feedback = document.getElementById('feedback');
     feedback.innerText = msg;
-    feedback.style.color = isCorrect ? "#2ecc71" : "#e74c3c";
    
+   
+   
+ feedback.style.color = isCorrect ? "#2ecc71" : "#e74c3c";
+
+
     if(isCorrect){
             isRoundSolved = true;
             feedback.style.color = "#2ecc71";
@@ -109,7 +113,8 @@ function nextStep() {
     if (currentRound < levelData.rounds.length - 1) {
         currentRound++; // Next round in same level
         console.log("moving to next round:", currentRound);
-    } else {
+    }
+    else {
         // Move to next available level index
         const levelKeys = Object.keys(levels).map(Number);
         const currentIndex = levelKeys.indexOf(currentLevel);
