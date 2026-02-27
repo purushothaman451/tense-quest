@@ -24,7 +24,6 @@ body {
     box-shadow: 0 15px 35px rgba(0,0,0,0.1);
     text-align: center;
 }
-
 .progress-container {
     height: 8px;
     background: #e0e0e0;
@@ -32,14 +31,12 @@ body {
     margin-bottom: 25px;
     overflow: hidden;
 }
-
 #progress-fill {
     height: 100%;
     background: var(--success);
     width: 20%;
     transition: width 0.4s ease;
 }
-
 .lab-area {
     min-height: 200px;
     background: #fdfdfd;
@@ -51,7 +48,6 @@ body {
     align-items: center;
     gap: 15px;
 }
-
 .element-btn {
     background: var(--primary);
     color: white;
@@ -62,7 +58,6 @@ body {
     font-weight: 600;
     transition: transform 0.2s;
 }
-
 .element-btn:hover {
     transform: translateY(-2px);
     filter: brightness(1.1);
@@ -73,7 +68,6 @@ body {
     cursor: pointer;
     transition: transform 0.2s;
 }
-
 .chem-obj:hover {
     transform: scale(1.15);
 }
