@@ -2,8 +2,8 @@ let currentLevel = 1;
 let currentRound = 0; // Index for rounds
 let isRoundSolved = false; // Track rounds solved in current level
 let score = 0; // Track total score across levels
-let canearnpoints = true; // Flag to prevent multiple points for same round
-
+//let canearnpoints = true; // Flag to prevent multiple points for same round
+let solvedRounds = [];
 const levels = {
     1: {
         title: "Level 1: Matter Observation",
@@ -37,114 +37,132 @@ const levels = {
         ]
     }
 };
+
+
 function loadGameStep() {
     const levelData = levels[currentLevel];
     const roundData = levelData.rounds[currentRound];
+    const roundKey = `${currentLevel}-${currentRound}`; // Unique ID for this round
 
     document.getElementById('level-title').innerText = levelData.title;
     document.getElementById('level-desc').innerHTML = roundData.desc;
     document.getElementById('lab').innerHTML = roundData.content;
     document.getElementById('feedback').innerText = "";
-    document.getElementById('next-btn').classList.add('hidden');
+    document.getElementById('score-display').innerText = "Score: " + score;
 
-    // RESET the solved state for the new round
-    isRoundSolved = false; 
+    // If this specific round was already solved before, show the Next button immediately
+    if (solvedRounds.includes(roundKey)) {
+        isRoundSolved = true;
+        document.getElementById('next-btn').classList.remove('hidden');
+    } else {
+        isRoundSolved = false;
+        document.getElementById('next-btn').classList.add('hidden');
+    }
 
-    // addding the score and verify the score update
-    canearnpoints = true;
-    document.getElementById('score-display').innerText = "Score:" + score;
-
-    // Update progress bar
+    // Progress bar
     const levelKeys = Object.keys(levels).map(Number);
-    const progress = ((levelKeys.indexOf(currentLevel)) / levelKeys.length) * 100;
-    document.getElementById('progress-fill').style.width = progress + "%";
+  // 1. Calculate total rounds in the entire game
+    let totalRoundsInGame = 0;
+    levelKeys.forEach(lvl => {
+        totalRoundsInGame += levels[lvl].rounds.length;
+    });
 
+    // 2. Calculate how many rounds the player has actually completed
+    let completedRounds = 0;
+    for (let i = 0; i < levelKeys.indexOf(currentLevel); i++) {
+        completedRounds += levels[levelKeys[i]].rounds.length;
+    }
+    completedRounds += currentRound;
 
-    // Show/Hide Back button
+    // 3. Convert to percentage (Level 1, Round 1 will now be 0%)
+    const progressPercentage = (completedRounds / (totalRoundsInGame - 1)) * 100;
+
+    const fillElement = document.getElementById('progress-fill');
+    if (fillElement) {
+        fillElement.style.width = progressPercentage + "%";
+    }
+
     const prevBtn = document.getElementById('prev-btn');
     (currentLevel === 1 && currentRound === 0) ? prevBtn.classList.add('hidden') : prevBtn.classList.remove('hidden');
 }
+
 function validate(isCorrect, msg) {
     const feedback = document.getElementById('feedback');
+    const roundKey = `${currentLevel}-${currentRound}`;
     feedback.innerText = msg;
-   
-   
-   
- feedback.style.color = isCorrect ? "#2ecc71" : "#e74c3c";
+    feedback.style.color = isCorrect ? "#2ecc71" : "#e74c3c";
 
-
-    if(isCorrect){
-            isRoundSolved = true;
-            feedback.style.color = "#2ecc71";
-
-            //sound effect for correct answer
-            document.getElementById('success-sound').play();
-
-            document.getElementById('next-btn').classList.remove('hidden');
-
-            // Only increase score if they haven't made a mistake yet
-        if (canearnpoints) {
-            score+=10;
+    if (isCorrect) {
+        // ONLY add score if this roundKey is NOT in our solved list
+        if (!solvedRounds.includes(roundKey)) {
+            score += 10;
+            solvedRounds.push(roundKey); // Add to memory so it never scores again
             document.getElementById('score-display').innerText = "Score: " + score;
-            canearnpoints = false; // Prevent double-scoring if they click the correct icon again
         }
-    } 
-    else{
-        isRoundSolved = false; // Block progress
-        document.getElementById('next-btn').classList.add('hidden');
-
-        feedback.style.color = "#e74c3c";
-
-         //sound effect for wrong answer
+        
+        isRoundSolved = true;
+        document.getElementById('success-sound').play();
+        document.getElementById('next-btn').classList.remove('hidden');
+    } else {
         document.getElementById('wrong-sound').play();
-        // They clicked the wrong thing! 
-        // They can no longer earn a point for this specific round.
-        canearnpoints = false;
     }
 }
-function nextStep() {
-    // SECURITY CHECK: If the round isn't solved, don't let them move forward
-    if (!isRoundSolved) {
-        alert("You need to find the correct answer first!");
-        return;
-    }
 
+function nextStep() {
+    if (!isRoundSolved) return;
+    
     const levelData = levels[currentLevel];
     if (currentRound < levelData.rounds.length - 1) {
-        currentRound++; // Next round in same level
-        console.log("moving to next round:", currentRound);
-    }
-    else {
-        // Move to next available level index
+        currentRound++;
+    } else {
         const levelKeys = Object.keys(levels).map(Number);
         const currentIndex = levelKeys.indexOf(currentLevel);
         if (currentIndex < levelKeys.length - 1) {
             currentLevel = levelKeys[currentIndex + 1];
             currentRound = 0;
         } else {
-            alert("Game Completed! You are a Junior Chemist.");
+            showVictory(); 
             return;
         }
     }
     loadGameStep();
 }
+
 function prevStep() {
+    const levelKeys = Object.keys(levels).map(Number);
+    const currentIndex = levelKeys.indexOf(currentLevel);
+
     if (currentRound > 0) {
         currentRound--;
-    } else {
-        const levelKeys = Object.keys(levels).map(Number);
-        const currentIndex = levelKeys.indexOf(currentLevel);
-        if (currentIndex > 0) {
-            currentLevel = levelKeys[currentIndex - 1];
-            currentRound = levels[currentLevel].rounds.length - 1;
-        }
+    } else if (currentIndex > 0) {
+        currentLevel = levelKeys[currentIndex - 1];
+        currentRound = levels[currentLevel].rounds.length - 1;
     }
     loadGameStep();
-    //When going back, we should treat the round as ALREADY solved
-    // so they can't cheat the score system.
-    loadGameStep();
-    isRoundSolved = true; 
-    canearnpoints = false; // Prevent them from getting points for a round they already did
+}
+
+function showVictory() {
+    // 1. Hide the game board and controls
+    document.getElementById('game-card').style.display = 'none';
+
+    // 2. Show the victory screen
+    const victoryScreen = document.getElementById('victory-screen');
+    victoryScreen.style.display = 'block';
+
+    // 3. Update the final score text (if you add the span below)
+    const finalScoreDisplay = document.getElementById('final-score');
+    if (finalScoreDisplay) {
+        finalScoreDisplay.innerText = score;
+    }
+
+    // 4. Play the victory sound
+    const winSound = document.getElementById('victory-sound');
+    if (winSound) {
+        winSound.play();
+    }
+    
+    // 5. Fill progress bar to 100%
+    document.getElementById('progress-fill').style.width = "100%";
 }
 
 window.onload = loadGameStep;

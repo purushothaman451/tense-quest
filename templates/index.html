@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chemistry Quest</title>
+    <title>Quest</title>
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='icon/favicon.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
@@ -38,7 +38,24 @@
             <button id="prev-btn" class="element-btn hidden" onclick="prevStep()">Back</button>
             <button id="next-btn" class="element-btn hidden" onclick="nextStep()">Go to Next Level</button>
         </div>
+        
     </div>
+
+    <div id="victory-screen" style="display: none;">
+    <h1>Quest Complete!</h1>
+    <p>Congratulations, Junior Chemist!</p>
+    
+    <div class="final-stats">
+        <h3>Final Score: <span id="final-score">0</span></h3>
+    </div>
+
+    <img id="victory" src="{{ url_for('static', filename='icon/victory_image.avif') }}" alt="Victory Image">
+    
+    <br>
+    <button class="element-btn" onclick="location.reload()">Play Again</button>
+    
+    <audio id="victory-sound" src="{{ url_for('static', filename='audio/victory-sound.mp3') }}"></audio>
+</div>
     <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
 </body>
 
